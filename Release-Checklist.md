@@ -1,9 +1,4 @@
-- [ ] Update HISTORY.rst
-- [ ] Commit the changes: 
-```
-git add HISTORY.rst
-git commit -m "Changelog for upcoming release 0.1.1."
-```
+- [ ] Update HISTORY.md & commit
 - [ ] Tag build on Github as release(or on git commandline, push to Github)
 - [ ] Update release notes for that release on Github
 - [ ] Update version number (can also be minor or major)
