@@ -1,15 +1,19 @@
-- [ ] Update HISTORY.md & commit
+- [ ] Run sphinx-apidoc to update any API docs AND commit these changes
+```
+cd docs
+sphinx-apidoc -f -o api/ ../topik/ ../topik/tests
+git add api
+git commit -m "update API docs"
+git push origin master
+```
 - [ ] Tag build on Github as release(or on git commandline, push to Github)
 - [ ] Update release notes for that release on Github
-- [ ] Update version number (can also be minor or major)
+- [ ] Checkout the tag of the version you tagged on Github
 ```
-versioneer install
+git fetch
+git checkout v0.x.0
 ```
-- [ ] Install the package again for local development, but with the new version number:
-```
-pip install -e .
-```
-- [ ] Run the tests:
+- [ ] Run the tests one last time:
 ```
 nosetests --with-doctest --cover-package=topik
 ```
@@ -25,9 +29,11 @@ pip install my_project
 python -c "import topik; topik.__version__
 deactivate
 ```
+- [ ] Update conda-recipes recipe for topik (change version and git_tag accordingly)
 - [ ] Make conda package and upload to Memex Anaconda.org channel
 ```
-conda build conda.recipe
+< in conda-recipes folder >
+conda build topik
 ```
 - [ ] Test that it conda installs:
 ```
@@ -37,4 +43,4 @@ conda install -c memex topik
 python -c "import topik; topik.__version__
 deactivate
 ```
-- [ ] Check the PyPI listing page to make sure that the README, release notes, and roadmap display properly. If not, copy and paste the RestructuredText into http://rst.ninjs.org/ to find out what broke the formatting.
+- [ ] Check the PyPI listing page to make sure that the README displays properly.
