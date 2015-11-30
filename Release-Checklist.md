@@ -1,7 +1,7 @@
 - [ ] Run sphinx-apidoc to update any API docs AND commit these changes
 ```
 cd docs
-sphinx-apidoc -f -o api/ ../topik/ ../topik/tests
+sphinx-apidoc -f -o api/ ../topik/
 git add api
 git commit -m "update API docs"
 git push origin master
@@ -15,7 +15,7 @@ git checkout v0.x.0
 ```
 - [ ] Run the tests one last time:
 ```
-nosetests --with-doctest --cover-package=topik
+nosetests --with-doctest
 ```
 - [ ] Release on PyPI by uploading both sdist and wheel:
 ```
